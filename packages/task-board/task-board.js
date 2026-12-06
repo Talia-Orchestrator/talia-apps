@@ -16,7 +16,7 @@ function latestTasks(records) {
 if (typeof module !== 'undefined' && module.exports) module.exports = { latestTasks };
 
 if (typeof document !== 'undefined') {
-  const api = window.orkasApp;
+  const api = window.taliaApp;
   const form = document.querySelector('form');
   const status = document.querySelector('[role="status"]');
   const reload = document.querySelector('[data-reload]');

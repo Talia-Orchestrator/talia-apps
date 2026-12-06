@@ -1,6 +1,6 @@
 'use strict';
 
-const api = window.orkasApp;
+const api = window.taliaApp;
 const form = document.querySelector('form');
 const status = document.querySelector('[role="status"]');
 const reload = document.querySelector('[data-reload]');
