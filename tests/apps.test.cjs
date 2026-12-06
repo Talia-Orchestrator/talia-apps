@@ -9,14 +9,14 @@ const apps = path.resolve(__dirname, '..', 'packages');
 for (const id of ['notes', 'task-board', 'csv-viewer']) {
   test(`${id} has an SDK v1 manifest, HTML entrypoint and package license`, () => {
     const root = path.join(apps, id);
-    const manifest = JSON.parse(fs.readFileSync(path.join(root, 'orkas-app.json'), 'utf8'));
+    const manifest = JSON.parse(fs.readFileSync(path.join(root, 'talia-app.json'), 'utf8'));
     const extension = JSON.parse(fs.readFileSync(path.join(root, 'talia-extension.json'), 'utf8'));
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     assert.equal(manifest.sdkVersion, 1);
     assert.ok(Array.isArray(manifest.capabilities));
     assert.equal(extension.kind, 'app');
     assert.match(html, /<!doctype html>/i);
-    assert.match(html, /__orkas\/sdk\.js/);
+    assert.match(html, /__talia\/sdk\.js/);
     assert.ok(fs.statSync(path.join(root, 'LICENSE')).isFile());
     assert.ok(fs.statSync(path.join(root, 'NOTICE')).isFile());
     assert.equal(html.includes('/Users/'), false);
@@ -54,7 +54,7 @@ test('Task Board resolves latest revisions and preserves pre-taskId records', ()
   const legacy = { id: 'old-row', title: 'Legacy task', status: 'doing', createdAt: '2026-11-08T10:00:00Z' };
   assert.deepEqual(latestTasks([changed, initial, legacy]), [{ ...changed }, { ...legacy, taskId: 'old-row' }]);
   assert.equal(latestTasks([initial, changed]).length, 1);
-  const manifest = JSON.parse(fs.readFileSync(path.join(apps, 'task-board/orkas-app.json'), 'utf8'));
+  const manifest = JSON.parse(fs.readFileSync(path.join(apps, 'task-board/talia-app.json'), 'utf8'));
   assert.ok(manifest.data.tables[0].access.insert.includes('taskId'));
   assert.ok(manifest.data.tables[0].access.read.includes('revision'));
 });
@@ -84,7 +84,7 @@ test('Notes retries failed loading and an uncertain save with the original reque
   };
   const document = { documentElement: {}, querySelector: selector => selectors.get(selector), createElement: element };
   vm.runInNewContext(fs.readFileSync(path.join(apps, 'notes/notes.js'), 'utf8'), {
-    document, window: { orkasApp: { host: { getContext: () => ({ language: 'en' }) }, data } },
+    document, window: { taliaApp: { host: { getContext: () => ({ language: 'en' }) }, data } },
     crypto: require('node:crypto').webcrypto,
   });
   await new Promise(resolve => setImmediate(resolve));

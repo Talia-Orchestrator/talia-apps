@@ -1,6 +1,6 @@
 'use strict';
 
-const italian = String(window.orkasApp.host.getContext().language || '').toLowerCase().startsWith('it');
+const italian = String(window.taliaApp.host.getContext().language || '').toLowerCase().startsWith('it');
 const copy = italian ? {
   title: 'Visualizzatore CSV', intro: 'Apri un file CSV per cercare e ordinare i dati. Il file resta sul tuo dispositivo.',
   file: 'Apri file CSV', search: 'Cerca', example: 'Carica esempio',
